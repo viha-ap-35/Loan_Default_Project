@@ -1,5 +1,11 @@
+
 import logging
 import os
+import joblib
+import pandas as pd
+
+from fastapi import FastAPI
+from pydantic import BaseModel, ConfigDict
 
 os.makedirs("logs", exist_ok=True)
 
@@ -11,28 +17,19 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-import joblib
-import pandas as pd
-
-from fastapi import FastAPI
-from pydantic import BaseModel, ConfigDict
-
 app = FastAPI(
     title="Loan Default Prediction API",
     description="API for predicting credit card payment default",
     version="1.0"
 )
 
-
-saved_data = joblib.load(
-    "models/loan_default_model.joblib"
-)
+saved_data = joblib.load("models/loan_default_model.joblib")
 
 model = saved_data["model"]
 features = saved_data["features"]
 
-class CustomerData(BaseModel):
 
+class CustomerData(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     X1: float
@@ -59,6 +56,7 @@ class CustomerData(BaseModel):
     X22: float
     X23: float
 
+
 @app.get("/health")
 def health():
     logger.info("Health check endpoint accessed")
@@ -68,9 +66,11 @@ def health():
         "message": "Loan Default API is running"
     }
 
+
 @app.post("/predict")
 def predict(data: CustomerData):
-     logger.info("Prediction request received")
+    logger.info("Prediction request received")
+
     input_data = data.model_dump()
 
     input_df = pd.DataFrame(
@@ -79,33 +79,30 @@ def predict(data: CustomerData):
     )
 
     prediction = int(model.predict(input_df)[0])
-logger.info("Prediction completed successfully")
+
     probability = float(
         model.predict_proba(input_df)[0][1]
     )
 
     if probability < 0.2:
         risk = "Low"
-
     elif probability < 0.5:
         risk = "Medium"
-
     else:
         risk = "High"
 
+    logger.info("Prediction completed successfully")
+
     return {
         "prediction": prediction,
-        "result": (
-            "Default"
-            if prediction == 1
-            else "No Default"
-        ),
+        "result": "Default" if prediction == 1 else "No Default",
         "default_probability": round(probability, 4),
         "risk_band": risk
     }
+
+
 @app.post("/predict_batch")
 def predict_batch(customers: list[CustomerData]):
-
     logger.info("Batch prediction request received")
 
     results = []
