@@ -79,7 +79,7 @@ def predict(data: CustomerData):
     )
 
     prediction = int(model.predict(input_df)[0])
-
+logger.info("Prediction completed successfully")
     probability = float(
         model.predict_proba(input_df)[0][1]
     )
