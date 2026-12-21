@@ -103,3 +103,38 @@ logger.info("Prediction completed successfully")
         "default_probability": round(probability, 4),
         "risk_band": risk
     }
+@app.post("/predict_batch")
+def predict_batch(customers: list[CustomerData]):
+
+    logger.info("Batch prediction request received")
+
+    results = []
+
+    for customer in customers:
+        input_data = customer.model_dump()
+
+        input_df = pd.DataFrame(
+            [[input_data[col] for col in features]],
+            columns=features
+        )
+
+        prediction = int(model.predict(input_df)[0])
+        probability = float(model.predict_proba(input_df)[0][1])
+
+        if probability < 0.2:
+            risk = "Low"
+        elif probability < 0.5:
+            risk = "Medium"
+        else:
+            risk = "High"
+
+        results.append({
+            "prediction": prediction,
+            "result": "Default" if prediction == 1 else "No Default",
+            "default_probability": round(probability, 4),
+            "risk_band": risk
+        })
+
+    logger.info("Batch prediction completed successfully")
+
+    return {"predictions": results}
