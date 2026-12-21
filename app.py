@@ -61,6 +61,7 @@ class CustomerData(BaseModel):
 
 @app.get("/health")
 def health():
+    logger.info("Health check endpoint accessed")
 
     return {
         "status": "healthy",
