@@ -70,7 +70,7 @@ def health():
 
 @app.post("/predict")
 def predict(data: CustomerData):
-
+     logger.info("Prediction request received")
     input_data = data.model_dump()
 
     input_df = pd.DataFrame(
