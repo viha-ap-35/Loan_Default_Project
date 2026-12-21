@@ -40,4 +40,4 @@ pytest tests/
 docker build -t loan-default-api .
 
 ## Run Docker Container
-docker run -p 8000:8000 -p 8501:8501 loan-default-api
+docker run -d --name loan-api -p 8000:8000 -p 8501:8501 loan-default-api
