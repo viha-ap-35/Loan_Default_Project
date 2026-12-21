@@ -26,7 +26,13 @@ uvicorn app:app --reload
 
 ## Run Streamlit UI
 streamlit run ui.py
+## Project Screenshots
 
+### FastAPI Documentation
+![API Documentation](screenshots/api_documentation.png)
+
+### Streamlit Prediction UI
+![Streamlit UI](screenshots/streamlit_prediction.png)
 ## Run Tests
 pytest tests/
 
