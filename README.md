@@ -1,0 +1,37 @@
+# Loan Default Prediction API
+
+## Project Description
+This project predicts whether a credit card customer
+may default on their next month's payment.
+
+## Technologies Used
+- Python
+- Pandas
+- Scikit-learn
+- FastAPI
+- Streamlit
+- Docker
+- Pytest
+
+## Project Files
+- app.py - FastAPI application
+- ui.py - Streamlit user interface
+- train.py - Model training
+- Dockerfile - Docker configuration
+- models/ - Trained model
+- tests/ - API testing
+
+## Run API
+uvicorn app:app --reload
+
+## Run Streamlit UI
+streamlit run ui.py
+
+## Run Tests
+pytest tests/
+
+## Build Docker Image
+docker build -t loan-default-api .
+
+## Run Docker Container
+docker run -p 8000:8000 -p 8501:8501 loan-default-api
