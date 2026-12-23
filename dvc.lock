@@ -1,0 +1,18 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python train.py
+    deps:
+    - path: train.py
+      hash: md5
+      md5: 89bf5e00c4fbbad4b68db49795d20770
+      size: 1604
+    params:
+      params.yaml:
+        train.random_state: 42
+        train.test_size: 0.2
+    outs:
+    - path: models/loan_default_model.joblib
+      hash: md5
+      md5: 4d81a21f87cda8aa6bb43cad488ac971
+      size: 2826

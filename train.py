@@ -25,8 +25,9 @@ df = df.drop(columns=["ID"], errors="ignore")
 df = df.dropna()
 
 # Separate features and target
-X = df.drop(columns=["Y"])
-y = df["Y"].astype(int)
+target = "default payment next month"
+X = df.drop(columns=[target])
+y = df[target].astype(int)
 
 # Save feature names
 feature_names = X.columns.tolist()
