@@ -3,6 +3,7 @@ import logging
 import os
 import joblib
 import pandas as pd
+import time
 
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict
@@ -69,37 +70,54 @@ def health():
 
 @app.post("/predict")
 def predict(data: CustomerData):
-    logger.info("Prediction request received")
 
-    input_data = data.model_dump()
+    start_time = time.time()
 
-    input_df = pd.DataFrame(
-        [[input_data[col] for col in features]],
-        columns=features
-    )
+    try:
+        input_data = data.model_dump()
 
-    prediction = int(model.predict(input_df)[0])
+        logger.info(
+            f"Prediction request received. Input summary: "
+            f"X1={input_data['X1']}, X2={input_data['X2']}, "
+            f"X5={input_data['X5']}"
+        )
 
-    probability = float(
-        model.predict_proba(input_df)[0][1]
-    )
+        input_df = pd.DataFrame(
+            [[input_data[col] for col in features]],
+            columns=features
+        )
 
-    if probability < 0.2:
-        risk = "Low"
-    elif probability < 0.5:
-        risk = "Medium"
-    else:
-        risk = "High"
+        prediction = int(model.predict(input_df)[0])
 
-    logger.info("Prediction completed successfully")
+        probability = float(
+            model.predict_proba(input_df)[0][1]
+        )
 
-    return {
-        "prediction": prediction,
-        "result": "Default" if prediction == 1 else "No Default",
-        "default_probability": round(probability, 4),
-        "risk_band": risk
-    }
+        if probability < 0.2:
+            risk = "Low"
+        elif probability < 0.5:
+            risk = "Medium"
+        else:
+            risk = "High"
 
+        latency = round((time.time() - start_time) * 1000, 2)
+
+        logger.info(
+            f"Prediction: {prediction}, "
+            f"Probability: {probability:.4f}, "
+            f"Risk: {risk}, Latency: {latency} ms"
+        )
+
+        return {
+            "prediction": prediction,
+            "result": "Default" if prediction == 1 else "No Default",
+            "default_probability": round(probability, 4),
+            "risk_band": risk
+        }
+
+    except Exception:
+        logger.exception("Prediction failed")
+        raise
 
 @app.post("/predict_batch")
 def predict_batch(customers: list[CustomerData]):
