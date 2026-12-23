@@ -55,3 +55,13 @@ Model: Logistic Regression
 Preprocessing: StandardScaler
 Train-Test Split: 80:20
 Random State: 42
+
+## Additional Components
+
+- DVC configuration (`dvc.yaml`, `params.yaml`)
+- Deployment notes (`deployment_notes.md`)
+- Application logging (`logs/app.log`)
+- Drift check (`drift_check.py`)
+- Model card (`model_card.md`)
+
+Note: These are additional project components beyond the CORE requirements.
