@@ -41,3 +41,17 @@ docker build -t loan-default-api .
 
 ## Run Docker Container
 docker run -d --name loan-api -p 8000:8000 -p 8501:8501 loan-default-api
+
+## Project Level
+CORE
+
+## Installation
+Install the required packages:
+
+pip install -r requirements.txt
+
+## Model Evaluation
+Model: Logistic Regression
+Preprocessing: StandardScaler
+Train-Test Split: 80:20
+Random State: 42
